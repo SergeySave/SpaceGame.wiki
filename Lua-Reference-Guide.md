@@ -131,6 +131,7 @@ The `hasNext()` method returns true or false.
 The `next()` method returns a Java Entity instance.  
 
 ## Events
+**WARNING: Events should not be stored in any way as they may be modified externally. This includes being used as IDs or parameters in delay events, or values in the global fields.**  
 Event listeners written in lua all have a single special global value: event.
 This contains the Java Event instance for the given handled event.  
 The following is a list of events and their important fields/methods.  
