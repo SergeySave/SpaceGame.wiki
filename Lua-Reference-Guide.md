@@ -1,7 +1,7 @@
 # Lua Reference Guide
 
 ## General
-The SpaceGame uses Lua 5.2, so newer features may not work.  
+The SpaceGame uses Lua 5.2, so newer features may not work. [Lua 5.2 Reference Manual](https://www.lua.org/manual/5.2/)  
 Only the base, package, bit32, table, string, and math packages of the default lua function set are available.
 
 When calling a method on a Java Instance the first parameter must be the object that you called the method on. Example:  
