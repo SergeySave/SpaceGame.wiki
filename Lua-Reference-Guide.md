@@ -47,6 +47,11 @@ Custom functionality is added to lua for interacting with the game.
 * `component`: a table containing values to access components
     - general form: `component.<name/alias>.<has/get/new>([entity])`
     - see Components section for more information
+* `playSound(sound, volume, pitch, pan)`: plays a sound
+    - `sound`: the sound file to play [string type]
+    - `volume`: (Optional; default = 1) the volume to play the sound at [floating point type; min: 0; max:1]
+    - `pitch`: (Optional; default = 1) the pitch to play the sound at [floating point type; min: 0.5; max:2]
+    - `pan`: (Optional; default = 0) the pan to play the sound at [floating point type; min: -1; max:1]
 
 ### Orders
 All of these orders are Java Class instances. Calling a new method with the correct arguments on any of them will create a Java Order instance of the given order.  
