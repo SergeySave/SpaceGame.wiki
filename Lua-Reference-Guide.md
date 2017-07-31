@@ -52,6 +52,10 @@ Custom functionality is added to lua for interacting with the game.
     - `volume`: (Optional; default = 1) the volume to play the sound at [floating point type; min: 0; max:1]
     - `pitch`: (Optional; default = 1) the pitch to play the sound at [floating point type; min: 0.5; max:2]
     - `pan`: (Optional; default = 0) the pan to play the sound at [floating point type; min: -1; max:1]
+* `sendMessage(image, message, seconds)`: Sends a message to all players
+    - `image`: the image path used for the message [string type]
+    - `message`: the unlocalized message [string type]
+    - `seconds`: the amount of time for the message to be visible [floating point type]
 
 ### Orders
 All of these orders are Java Class instances. Calling a new method with the correct arguments on any of them will create a Java Order instance of the given order.  
