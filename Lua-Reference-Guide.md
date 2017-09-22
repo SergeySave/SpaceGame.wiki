@@ -25,9 +25,12 @@ Custom functionality is added to lua for interacting with the game.
     - `id`: the objective id (only used in code to identify the objective) [string type]
 * `removeObjective(objective)`: removes an objective
     - `objective`: the objective to remove [Java Objective instance]
-* `setMoney(money)`: sets the amount of money that the player has
+* `setPlayer1Money(money)`: sets the amount of money that player 1 has
     - `money`: the new amount of money [floating point type]
-* `getMoney()`: gets the amount of money that the player has
+* `getPlayer1Money()`: gets the amount of money that player 1 has
+* `setPlayer2Money(money)`: sets the amount of money that player 2 has
+    - `money`: the new amount of money [floating point type]
+* `getPlayer2Money()`: gets the amount of money that player 2 has
 * `getTag(entity)`: gets the tag of the given entity or `NIL`
     - `entity`: the entity to get the tag of [Java Entity instance]
 * `spawnEntity(name)`: spawns a new entity of the given type and returns its instance
@@ -56,6 +59,22 @@ Custom functionality is added to lua for interacting with the game.
     - `image`: the image path used for the message [string type]
     - `message`: the unlocalized message [string type]
     - `seconds`: the amount of time for the message to be visible [floating point type]
+* `viewport`: a table containing methods for controlling the viewport
+    - `viewport.setControllable(isControllable)`: sets whether the viewport is controllable [boolean type]
+    - `viewport.isControllable()`: returns whether the viewport is controllable [boolean type]
+    - `viewport.setX(value)`: sets the X coordinate of the center of the viewport [floating point type]
+    - `viewport.getX()`: gets the X coordinate of the center of the viewport [floating point type]
+    - `viewport.setY(value)`: sets the Y coordinate of the center of the viewport [floating point type]
+    - `viewport.getY()`: gets the Y coordinate of the center of the viewport [floating point type]
+    - `viewport.setWidth(value)`: sets the width of the viewport [floating point type]
+    - `viewport.getWidth()`: gets the width of the viewport [floating point type]
+    - `viewport.setHeight(value)`: sets the height of the viewport [floating point type]
+    - `viewport.getHeight()`: gets the height of the viewport [floating point type]
+* `setControllable(isControllable)`: set whether the game is controllable
+    - `isControllable`: should the game be set to be controllable [boolean type]
+* `isControllable()`: gets whether the game is controllable
+* `switchLevel(level)`: switches to a different level or exits the level
+    - `level`: if `NIL` then exits the level, if it starts with `internal://` it loads an internal level, or else it simply loads the level at the `level` subpath of the parent directory of this level file [string type]
 
 ### Orders
 All of these orders are Java Class instances. Calling a new method with the correct arguments on any of them will create a Java Order instance of the given order.  
@@ -171,7 +190,6 @@ All methods will require `:` calls.
 * `com.sergey.spacegame.common.event.EntityTickEvent`: Called whenever a tickle entity ticks
     - `getEntity()`: returns the entity that was just ticked [Java Entity instance]
     - `getCount()`: returns the number of ticks that have occurred since the start of the level [integral type]
-
 
 
 
