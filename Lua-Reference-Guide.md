@@ -39,6 +39,15 @@ Custom functionality is added to lua for interacting with the game.
     - `entity`: the entity to add the order to [Java Entity instance]
     - `order`: the order to add to the entity (must be of the class `class`) [Java Order instance]
     - `class`: the class of the order to [Java Class instance]
+* `spawnParticle(image, x, y, w, h, vx, vy, life)`: spawns a particle with the given parameters
+    - `image`: the image name for the particle [string type]
+    - `x`: the x coordinate to spawn the particle at [floating point type]
+    - `y`: the y coordinate to spawn the particle at [floating point type]
+    - `w`: the width of the particle [floating point type]
+    - `h`: the height of the particle [floating point type]
+    - `vx`: the x component of the velocity of the particle [floating point type]
+    - `vy`: the y component of the velocity of the particle [floating point type]
+    - `life`: the amount of milliseconds that the particle should be around for [integral type]
 * `data`: a table containing get and set methods for the 10 global data fields
     - `data.get0()`: returns the value in field 0
     - `data.set0(value)`: sets the value in field 0 to `value`
@@ -93,6 +102,7 @@ If no parameter lists are given then it takes no parameters
 * `TimeMoveOrder`
     - `[float] x, [float] y, [float] time`
 * `StopOrder`
+    - This does not have a new method instead use the INSTANCE variable of the class
 
 ### Components  
 The components table contains tables that contain has, get, and new functions.  
@@ -143,6 +153,12 @@ The tables contained within the components table are named using the name of the
         * `setMaxHealth([float] mh)`: sets the max health
         * `getHealth()`: gets the health
         * `getMaxHealth()`: gets the max health
+* `ParticleComponent`
+    - name: `particle`
+    - aliases: `prtl`
+    - important methods:
+        * `setEndTime([integral] time)`: set the end time in milliseconds when this particle should be removed
+        * `getEndTime()`: get the end time in milliseconds when this particle will be removed
 
 ## Command Executables
 Command executables written in lua have a couple special global values.  
@@ -190,7 +206,6 @@ All methods will require `:` calls.
 * `com.sergey.spacegame.common.event.EntityTickEvent`: Called whenever a tickle entity ticks
     - `getEntity()`: returns the entity that was just ticked [Java Entity instance]
     - `getCount()`: returns the number of ticks that have occurred since the start of the level [integral type]
-
 
 
 
