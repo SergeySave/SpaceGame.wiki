@@ -159,6 +159,13 @@ The tables contained within the components table are named using the name of the
     - important methods:
         * `setEndTime([integral] time)`: set the end time in milliseconds when this particle should be removed
         * `getEndTime()`: get the end time in milliseconds when this particle will be removed
+* `VisualComponent`
+    - name: `visual`
+    - aliases: `vis`
+    - important methods:
+        * `setRegionName([string] texture)`: set the texture to use
+        * `getRegionName()`: get the used texture
+        * `getVisualData()`: WARNING ADVANCED METHOD - may or may not return a visual data object
 
 ## Command Executables
 Command executables written in lua have a couple special global values.  
